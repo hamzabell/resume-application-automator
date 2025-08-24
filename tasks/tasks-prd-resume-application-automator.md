@@ -1,0 +1,352 @@
+## Relevant Files
+
+- `prisma/schema.prisma` - Prisma schema definition for PostgreSQL database
+- `prisma/migrations/20250824184313_init/migration.sql` - Initial database migration
+- `prisma/migrations/migration_lock.toml` - Migration lock file
+- `.env` - Environment variables for database configuration
+- `.env.test` - Environment variables for test database configuration
+- `generated/prisma/` - Generated Prisma client files
+- `package.json` - Project dependencies and scripts
+- `vitest.config.js` - Vitest configuration file
+- `playwright.config.js` - Playwright configuration file
+- `utils.js` - Utility functions
+- `test/test-utils.js` - Test utility functions
+- `test/factories.js` - Factory functions for test data creation
+- `integration/setup.js` - Setup and teardown functions for integration tests
+- `tailwind.config.js` - Tailwind CSS configuration
+- `components/ui/` - shadcn UI components
+- `app/globals.css` - Global CSS styles
+- `app/layout.tsx` - Root layout with shadcn providers
+- `hooks/useForm.ts` - Custom hook for react-hook-form integration with shadcn components
+
+### Notes
+
+- Unit tests should be placed alongside the code files they are testing with `.test.ts` extension and will use Vitest.
+- End-to-end tests will be placed in an `e2e` directory and will use Playwright.
+- Integration tests for API endpoints and database operations will be placed in a separate `integration` directory.
+- Test prose should follow the format "given x: it should y" with explicit expected and actual values using deep equalities like `toEqual`.
+- Use factory functions for creating test data to ensure consistency across tests.
+- Implement database facades to abstract data access and enable easier mocking in tests.
+- Apply the Arrange-Act-Assert pattern in all tests for better readability.
+- Use dependency injection to make components more testable.
+- Mock external services and APIs during unit testing to isolate the code under test.
+- Run unit tests with `npm run test:unit` or `vitest`.
+- Run integration tests with `npm run test:integration`.
+- Run end-to-end tests with `npm run test:e2e` or `playwright test`.
+- This project will need to be set up with Prisma and PostgreSQL for database operations.
+- Authentication will need to be implemented for user accounts.
+- The project will require integration with external APIs (job boards, email services, LLMs).
+- UI components will use shadcn with a monochrome theme.
+- Form management will use react-hook-form for efficient validation and state management.
+
+## Tasks
+
+- [x] 1.0 Set up project infrastructure and UI framework
+  - [x] 1.1 Configure Tailwind CSS for styling
+    - [x] Install Tailwind CSS dependencies
+    - [x] Create `tailwind.config.js` with project-specific configuration
+    - [x] Update `app/globals.css` to include Tailwind directives
+    - [x] Verify Tailwind is working by adding utility classes to existing components
+  - [x] 1.2 Set up shadcn UI library with monochrome theme
+    - [x] Install shadcn UI dependencies
+    - [x] Initialize shadcn with project configuration
+    - [x] Configure shadcn theme to use monochrome color palette
+    - [x] Create basic UI components library (button, card, input, etc.)
+    - [x] Verify shadcn components are working properly
+  - [x] 1.3 Create responsive design framework for desktop and mobile
+    - [x] Define responsive breakpoints in Tailwind config
+    - [x] Create responsive layout components using shadcn
+    - [x] Test responsive design on various screen sizes
+  - [x] 1.4 Initialize Prisma with PostgreSQL database
+    - [x] Install Prisma dependencies
+    - [x] Initialize Prisma in the project
+    - [x] Configure PostgreSQL connection in `.env` file
+  - [x] 1.5 Define database schema based on PRD requirements (users, CVs, applications, emails)
+    - [x] Define User model with fields for basic information, skills, and experience
+    - [x] Define CV model for storing multiple resume variants
+    - [x] Define JobApplication model for tracking job applications
+    - [x] Define Email model for storing and classifying recruiter responses
+    - [x] Define relationships between models
+  - [x] 1.6 Set up Prisma client and database connection
+    - [x] Generate Prisma client
+    - [x] Create database connection utility
+    - [x] Test database connection
+  - [x] 1.7 Create initial migration for the database schema
+    - [x] Generate initial Prisma migration
+    - [x] Apply migration to database
+    - [x] Verify database schema matches defined models
+  - [x] 1.8 Set up environment variables for database configuration
+    - [x] Define database connection variables in `.env`
+    - [x] Create `.env.test` for test database configuration
+    - [x] Add environment variable validation
+
+- [ ] 2.0 Set up testing infrastructure
+  - [ ] 2.1 Configure Vitest for unit testing
+    - [ ] Install Vitest dependencies
+    - [ ] Create `vitest.config.js` with project configuration
+    - [ ] Set up test environment globals
+  - [ ] 2.2 Configure Playwright for end-to-end testing
+    - [ ] Install Playwright dependencies
+    - [ ] Initialize Playwright configuration
+    - [ ] Set up browser binaries for testing
+  - [ ] 2.3 Set up test database configuration
+    - [ ] Configure separate database for testing
+    - [ ] Create test database initialization scripts
+  - [ ] 2.4 Create test utilities and helper functions
+    - [ ] Create test data creation utilities
+    - [ ] Create assertion helpers for common test patterns
+  - [ ] 2.5 Add test scripts to package.json
+    - [ ] Add `test:unit` script for Vitest
+    - [ ] Add `test:e2e` script for Playwright
+    - [ ] Add `test:integration` script for integration tests
+  - [ ] 2.6 Implement factory functions for test data creation
+    - [ ] Create factory functions for User model
+    - [ ] Create factory functions for CV model
+    - [ ] Create factory functions for JobApplication model
+    - [ ] Create factory functions for Email model
+  - [ ] 2.7 Set up integration testing framework
+    - [ ] Create integration test setup and teardown utilities
+    - [ ] Configure database cleanup between tests
+  - [ ] 2.8 Configure test coverage reporting
+    - [ ] Set up coverage reporting in Vitest configuration
+    - [ ] Configure coverage thresholds
+
+- [ ] 3.0 Implement user authentication and profile management
+  - [ ] 3.1 Write unit tests for user registration with validation
+    - [ ] Test successful user registration
+    - [ ] Test validation for required fields
+    - [ ] Test validation for email format
+    - [ ] Test validation for password complexity
+  - [ ] 3.2 Write integration tests for user registration API endpoints
+    - [ ] Test successful registration endpoint
+    - [ ] Test registration endpoint with invalid data
+    - [ ] Test duplicate email handling
+  - [ ] 3.3 Write end-to-end tests for user registration flow
+    - [ ] Test complete registration flow in browser
+    - [ ] Test error handling in UI
+  - [ ] 3.4 Implement user registration page with form validation using shadcn components and react-hook-form
+    - [ ] Create registration form with shadcn inputs
+    - [ ] Implement client-side validation with react-hook-form
+    - [ ] Create registration API endpoint
+    - [ ] Implement server-side validation
+  - [ ] 3.5 Write unit tests for user login/authentication
+    - [ ] Test successful login
+    - [ ] Test invalid credentials handling
+    - [ ] Test password hashing and comparison
+  - [ ] 3.6 Write integration tests for user login API endpoints
+    - [ ] Test successful login endpoint
+    - [ ] Test login endpoint with invalid credentials
+  - [ ] 3.7 Write end-to-end tests for user login flow
+    - [ ] Test complete login flow in browser
+    - [ ] Test session persistence
+  - [ ] 3.8 Implement user login/authentication system
+    - [ ] Create login form with shadcn components and react-hook-form
+    - [ ] Implement authentication service
+    - [ ] Add password hashing
+    - [ ] Create JWT token generation
+  - [ ] 3.9 Write unit tests for user profile management
+    - [ ] Test profile update functionality
+    - [ ] Test validation for profile fields
+  - [ ] 3.10 Write integration tests for user profile API endpoints
+    - [ ] Test successful profile update endpoint
+    - [ ] Test profile update with invalid data
+  - [ ] 3.11 Write end-to-end tests for user profile editing
+    - [ ] Test complete profile editing flow in browser
+  - [ ] 3.12 Create user profile page for managing basic information, skills, and experience using shadcn components
+    - [ ] Create profile display component
+    - [ ] Create profile editing form with shadcn components and react-hook-form
+    - [ ] Implement profile update API endpoint
+  - [ ] 3.13 Implement backend services for user data operations
+    - [ ] Create user service for CRUD operations
+    - [ ] Implement data validation in service layer
+  - [ ] 3.14 Add authentication middleware to protect routes
+    - [ ] Create authentication middleware
+    - [ ] Apply middleware to protected routes
+  - [ ] 3.15 Implement database facades for user data access to enable easier testing
+    - [ ] Create user repository interface
+    - [ ] Implement user repository with Prisma
+
+- [ ] 4.0 Develop CV/resume management system
+  - [ ] 4.1 Write unit tests for CV upload functionality
+    - [ ] Test successful file upload
+    - [ ] Test file type validation
+    - [ ] Test file size limits
+  - [ ] 4.2 Write integration tests for CV upload API endpoints
+    - [ ] Test successful upload endpoint
+    - [ ] Test upload endpoint with invalid files
+  - [ ] 4.3 Write end-to-end tests for CV upload flow
+    - [ ] Test complete upload flow in browser
+  - [ ] 4.4 Create CV upload page with file upload component using shadcn
+    - [ ] Create file upload component with shadcn
+    - [ ] Implement drag and drop functionality
+    - [ ] Create upload API endpoint
+  - [ ] 4.5 Write unit tests for CV storage service
+    - [ ] Test file storage and retrieval
+    - [ ] Test metadata storage
+  - [ ] 4.6 Implement backend service for storing multiple CV variants
+    - [ ] Create CV storage service
+    - [ ] Implement file storage (local/cloud)
+    - [ ] Store CV metadata in database
+  - [ ] 4.7 Write unit tests for CV management interface
+    - [ ] Test CV listing functionality
+    - [ ] Test CV deletion
+  - [ ] 4.8 Write integration tests for CV management API endpoints
+    - [ ] Test CV listing endpoint
+    - [ ] Test CV deletion endpoint
+  - [ ] 4.9 Write end-to-end tests for CV management
+    - [ ] Test complete CV management flow in browser
+  - [ ] 4.10 Create CV management page to view and organize variants using shadcn components
+    - [ ] Create CV list component with shadcn
+    - [ ] Create CV preview functionality
+    - [ ] Implement CV deletion
+  - [ ] 4.11 Add functionality to track which CV was used for each application
+    - [ ] Update JobApplication model to reference CV
+    - [ ] Modify application process to track CV usage
+  - [ ] 4.12 Implement file storage solution (local/cloud storage)
+    - [ ] Configure storage provider
+    - [ ] Implement file upload/download operations
+  - [ ] 4.13 Implement database facades for CV data access to enable easier testing
+    - [ ] Create CV repository interface
+    - [ ] Implement CV repository with Prisma
+
+- [ ] 5.0 Build email tracking and classification system
+  - [ ] 5.1 Write unit tests for email classifier
+    - [ ] Test email classification accuracy
+    - [ ] Test handling of unclassified emails
+  - [ ] 5.2 Write integration tests for email processing API endpoints
+    - [ ] Test email processing endpoint
+    - [ ] Test classification result storage
+  - [ ] 5.3 Write end-to-end tests for email forwarding setup
+    - [ ] Test email forwarding configuration in browser
+  - [ ] 5.4 Create email setup page with instructions for forwarding using shadcn components
+    - [ ] Create email setup instructions component
+    - [ ] Implement forwarding address display
+  - [ ] 5.5 Implement backend service for receiving forwarded emails
+    - [ ] Create email webhook endpoint
+    - [ ] Implement email parsing
+  - [ ] 5.6 Develop email classifier to categorize responses (positive, negative, etc.)
+    - [ ] Create email classification service
+    - [ ] Implement classification algorithm
+  - [ ] 5.7 Create data model for storing email responses and linking to applications
+    - [ ] Update Email model with classification fields
+    - [ ] Create relationship with JobApplication model
+  - [ ] 5.8 Write unit tests for email analytics components
+    - [ ] Test analytics data aggregation
+    - [ ] Test metrics calculation
+  - [ ] 5.9 Write integration tests for email analytics API endpoints
+    - [ ] Test analytics data endpoint
+    - [ ] Test metrics calculation endpoint
+  - [ ] 5.10 Build analytics dashboard components for email response visualization using shadcn
+    - [ ] Create email analytics dashboard page
+    - [ ] Implement charts for response distribution
+    - [ ] Create metrics display components
+  - [ ] 5.11 Implement database facades for email data access to enable easier testing
+    - [ ] Create email repository interface
+    - [ ] Implement email repository with Prisma
+
+- [ ] 6.0 Implement LLM-powered features
+  - [ ] 6.1 Write unit tests for LLM service integration
+    - [ ] Test LLM API connection
+    - [ ] Test error handling for API failures
+  - [ ] 6.2 Write integration tests for LLM API endpoints
+    - [ ] Test LLM service endpoint
+    - [ ] Test response format validation
+  - [ ] 6.3 Set up LLM service integration (e.g., OpenAI)
+    - [ ] Configure LLM API credentials
+    - [ ] Create LLM service client
+  - [ ] 6.4 Write unit tests for CV analysis feature
+    - [ ] Test CV analysis accuracy
+    - [ ] Test suggestion generation
+  - [ ] 6.5 Write integration tests for CV analysis API endpoints
+    - [ ] Test CV analysis endpoint
+    - [ ] Test suggestion storage
+  - [ ] 6.6 Implement CV analysis feature to suggest improvements
+    - [ ] Create CV analysis service
+    - [ ] Implement analysis prompt engineering
+    - [ ] Store suggestions in database
+  - [ ] 6.7 Write unit tests for cover letter generation
+    - [ ] Test cover letter generation quality
+    - [ ] Test personalization accuracy
+  - [ ] 6.8 Write integration tests for cover letter generation API endpoints
+    - [ ] Test cover letter generation endpoint
+  - [ ] 6.9 Develop personalized cover letter generation
+    - [ ] Create cover letter generation service
+    - [ ] Implement prompt engineering for personalization
+  - [ ] 6.10 Write unit tests for form filling assistance
+    - [ ] Test form filling accuracy
+    - [ ] Test data extraction from job descriptions
+  - [ ] 6.11 Write integration tests for form filling API endpoints
+    - [ ] Test form filling endpoint
+  - [ ] 6.12 Create form filling assistance using LLMs
+    - [ ] Create form filling service
+    - [ ] Implement job description parsing
+  - [ ] 6.13 Add LLM-powered job description matching
+    - [ ] Create job matching service
+    - [ ] Implement matching algorithm
+  - [ ] 6.14 Implement database facades for LLM-related data access to enable easier testing
+    - [ ] Create LLM data repository interface
+    - [ ] Implement LLM data repository with Prisma
+
+- [ ] 7.0 Integrate with job boards and implement application automation
+  - [ ] 7.1 Write unit tests for job board integration service
+    - [ ] Test job board API connections
+    - [ ] Test job data parsing
+  - [ ] 7.2 Write integration tests for job board API endpoints
+    - [ ] Test job search endpoint
+    - [ ] Test job application endpoint
+  - [ ] 7.3 Write end-to-end tests for job board configuration
+    - [ ] Test job board configuration flow in browser
+  - [ ] 7.4 Create job board configuration page
+    - [ ] Create job board settings component with shadcn
+    - [ ] Implement job board API credential storage
+  - [ ] 7.5 Implement job board integration service (APIs or web scraping)
+    - [ ] Create job board service interface
+    - [ ] Implement job board integrations
+  - [ ] 7.6 Write unit tests for application form filling
+    - [ ] Test form filling accuracy
+    - [ ] Test handling of different form types
+  - [ ] 7.7 Write integration tests for application submission API endpoints
+    - [ ] Test application submission endpoint
+    - [ ] Test error handling
+  - [ ] 7.8 Write end-to-end tests for application process
+    - [ ] Test complete application flow in browser
+  - [ ] 7.9 Develop job application form filling automation
+    - [ ] Create form filling engine
+    - [ ] Implement application submission
+  - [ ] 7.10 Create application review page for manual editing before submission
+    - [ ] Create application review component with shadcn
+    - [ ] Implement form editing functionality
+  - [ ] 7.11 Build application tracking system to monitor submission status
+    - [ ] Update JobApplication model with status tracking
+    - [ ] Create application status dashboard
+  - [ ] 7.12 Implement database facades for job application data access to enable easier testing
+    - [ ] Create job application repository interface
+    - [ ] Implement job application repository with Prisma
+
+- [ ] 8.0 Create dashboard and analytics
+  - [ ] 8.1 Write unit tests for dashboard components
+    - [ ] Test dashboard data loading
+    - [ ] Test chart rendering
+  - [ ] 8.2 Write integration tests for dashboard API endpoints
+    - [ ] Test dashboard data endpoint
+    - [ ] Test metrics calculation endpoint
+  - [ ] 8.3 Write end-to-end tests for dashboard display
+    - [ ] Test complete dashboard in browser
+  - [ ] 8.4 Design and implement main dashboard layout
+    - [ ] Create dashboard layout with shadcn components
+    - [ ] Implement responsive grid system
+  - [ ] 8.5 Create components for displaying application statistics
+    - [ ] Create application statistics cards
+    - [ ] Implement data visualization charts
+  - [ ] 8.6 Implement CV performance metrics visualization
+    - [ ] Create CV performance charts
+    - [ ] Implement A/B test result display
+  - [ ] 8.7 Build email response analytics dashboard
+    - [ ] Create email analytics components
+    - [ ] Implement response trend visualization
+  - [ ] 8.8 Add data export functionality for analytics
+    - [ ] Create data export service
+    - [ ] Implement export format options (CSV, PDF)
+  - [ ] 8.9 Implement database facades for analytics data access to enable easier testing
+    - [ ] Create analytics repository interface
+    - [ ] Implement analytics repository with Prisma
